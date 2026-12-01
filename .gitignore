@@ -43,3 +43,10 @@ powershell.cmd
 
 .env
 .env.production
+
+# Prevent committing real environment files while keeping example templates
+.env.*
+backend/.env.*
+!.env.example
+!backend/.env.example
+!**/*.env.example
