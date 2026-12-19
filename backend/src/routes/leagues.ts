@@ -15,6 +15,7 @@ import { League } from "../models/League";
 import { Season } from "../models/Season";
 import { broadcastCapacityChange } from "../lib/events";
 import { wrap, ok, err } from "../lib/apiResponse";
+import { requireAuth, requireOrganizer } from "../lib/auth";
 
 const router = Router();
 
@@ -52,6 +53,8 @@ function leagueToFrontend(l: InstanceType<typeof League>) {
 // POST /api/leagues
 router.post(
   "/",
+  requireAuth,
+  requireOrganizer,
   wrap(async (req, res) => {
     const slug = req.body.id || `l-${Math.random().toString(36).slice(2, 9)}`;
     
@@ -147,6 +150,8 @@ router.get(
 // PATCH /api/leagues/:leagueId
 router.patch(
   "/:leagueId",
+  requireAuth,
+  requireOrganizer,
   wrap(async (req, res) => {
     const { registrationOpen, spotsRemaining } = req.body;
     const update: Record<string, unknown> = {};
